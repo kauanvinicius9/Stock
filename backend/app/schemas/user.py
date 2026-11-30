@@ -1,9 +1,9 @@
-from pydantic import BaseModel, Emailstr
+from pydantic import BaseModel, EmailStr
 
 class UserBase(BaseModel):
     username: str
     password: str
-    email: Emailstr
+    email: EmailStr
 
 class UserCreate(UserBase):
     password: str
@@ -11,9 +11,9 @@ class UserCreate(UserBase):
 class UserLogin(BaseModel):
     username: str
     password: str
-    email: Emailstr
+    email: EmailStr
 
-class UserResponse(UserResponse):
+class UserResponse(BaseModel):
     id: int
 
     class Config:
