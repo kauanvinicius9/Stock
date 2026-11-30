@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException, Depends, status
 from sqlalchemy.orm import Session
 
 from app.schemas.product import ProductCreate
@@ -7,7 +7,7 @@ from app.models.database import get_db
 
 router = APIRouter()
 
-@router.post("/")
+@router.post("/", status_code=status.HTTP_201_CREATED)
 def create_product(product: ProductCreate,db: Session=Depends(get_db)):
     new=Product(**product.dict())
 
@@ -17,11 +17,11 @@ def create_product(product: ProductCreate,db: Session=Depends(get_db)):
 
     return new
 
-@router.get("/")
+@router.get("/", status_code=status.HTTP_200_OK)
 def list_products(db: Session=Depends(get_db)):
     return db.query(Product).all()
 
-@router.get("/{product_id}")
+@router.get("/{product_id}", status_code=status.HTTP_200_OK)
 def get_product(product_id: int, db: Session=Depends(get_db)):
     product=db.query(Product).filter(Product.id==product_id).first()
 
@@ -30,7 +30,7 @@ def get_product(product_id: int, db: Session=Depends(get_db)):
 
     return product
 
-@router.delete("/{product_id}")
+@router.delete("/{product_id}", status_code=status.HTTP_200_OK)
 def delete_product(product_id: int, db: Session=Depends(get_db)):
     product=db.query(Product).filter(Product.id==product_id).first()
 
@@ -42,7 +42,7 @@ def delete_product(product_id: int, db: Session=Depends(get_db)):
 
     return {"mensagem": "Produto excluído"}
 
-@router.put("/{product_id}")
+@router.put("/{product_id}", status_code=status.HTTP_200_OK)
 def edit_product(product_id: int, product_edited: ProductCreate,db: Session=Depends(get_db)):
     product=db.query(Product).filter(Product.id==product_id).first()
 
@@ -51,9 +51,9 @@ def edit_product(product_id: int, product_edited: ProductCreate,db: Session=Depe
 
     product.name=product_edited.name
     product.description=product_edited.description
-    product.stock_todayl=product_edited.stock_today
+    product.stock_today=product_edited.stock_today
     product.stock_min=product_edited.stock_min
-    product.edited=product_edited.load
+    product.load=product_edited.load
 
     db.commit()
     db.refresh(product)

@@ -1,11 +1,11 @@
-# from sqlalchemy import create_engine,sessionmaker
+from sqlalchemy import create_engine,sessionmaker
 
-# DATABASE_URL = "mysql+pymysql://root:root@localhost/stock"
+DATABASE_URL = "mysql+pymysql://root:root@localhost/stock"
 
-# engine = create_engine(DATABASE_URL)
+engine = create_engine(DATABASE_URL)
 
-# SessionLocal = sessionmaker(
-#     autocommit=False,
-#     autoflush=False,
-#     bind=engine
-# )
+SessionLocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine
+)
