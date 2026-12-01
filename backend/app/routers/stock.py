@@ -1,12 +1,12 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter,Depends,HTTPException,status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.models.database import get_db
 from app.models.movimentation import Movimentation
-from app.schemas.movimentation import MovimentationCreate, MovimentationResponse
+from app.schemas.movimentation import MovimentationCreate,MovimentationResponse
 
-router = APIRouter()
+router=APIRouter()
 
 @router.post("/input", status_code=status.HTTP_201_CREATED)
 def register_input():
@@ -14,13 +14,13 @@ def register_input():
         "mensagem": "Entrada registrada" 
     }
 
-@router.post("/output", status_code=status.HTTP_201_CREATED)
+@router.post("/output",status_code=status.HTTP_201_CREATED)
 def register_output():
     return { 
         "mensagem": "Saída registrada" 
     }
 
-@router.post("/movimentation", response_model=MovimentationResponse, status_code=status.HTTP_201_CREATED)
+@router.post("/movimentation",response_model=MovimentationResponse,status_code=status.HTTP_201_CREATED)
 def registration_movimentation(
     movimentation: MovimentationCreate,
     db: Session=Depends(get_db)
@@ -32,6 +32,7 @@ def registration_movimentation(
         quantity=movimentation.quantity,
         movimentation_data=movimentation.movimentation_data
     )
+
     try:
         db.add(new_movimentation)
         db.commit()
@@ -45,6 +46,6 @@ def registration_movimentation(
 
     return new_movimentation
 
-@router.get("/movimentation", response_model=list[MovimentationResponse])
+@router.get("/movimentation",response_model=list[MovimentationResponse])
 def list_movimentation(db: Session=Depends(get_db)):
     return db.query(Movimentation).all()

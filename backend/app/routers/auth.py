@@ -9,10 +9,7 @@ from app.schemas.schemas import LoginSchema
 
 router = APIRouter()
 
-pwd_context=CryptContext(
-    schemes=["bcrypt"],
-    deprecated="auto"
-)
+pwd_context=CryptContext(schemes=["bcrypt"],deprecated="auto")
 
 @router.post("/login")
 def login(data: LoginSchema):

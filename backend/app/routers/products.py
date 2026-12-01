@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Depends, status
+from fastapi import APIRouter, HTTPException,Depends,status
 from sqlalchemy.orm import Session
 
 from app.schemas.product import ProductCreate
@@ -7,7 +7,7 @@ from app.models.database import get_db
 
 router = APIRouter()
 
-@router.post("/", status_code=status.HTTP_201_CREATED)
+@router.post("/",status_code=status.HTTP_201_CREATED)
 def create_product(product: ProductCreate,db: Session=Depends(get_db)):
     new=Product(**product.dict())
 
@@ -17,12 +17,12 @@ def create_product(product: ProductCreate,db: Session=Depends(get_db)):
 
     return new
 
-@router.get("/", status_code=status.HTTP_200_OK)
+@router.get("/",status_code=status.HTTP_200_OK)
 def list_products(db: Session=Depends(get_db)):
     return db.query(Product).all()
 
-@router.get("/{product_id}", status_code=status.HTTP_200_OK)
-def get_product(product_id: int, db: Session=Depends(get_db)):
+@router.get("/{product_id}",status_code=status.HTTP_200_OK)
+def get_product(product_id: int,db: Session=Depends(get_db)):
     product=db.query(Product).filter(Product.id==product_id).first()
 
     if not product:
@@ -30,8 +30,8 @@ def get_product(product_id: int, db: Session=Depends(get_db)):
 
     return product
 
-@router.delete("/{product_id}", status_code=status.HTTP_200_OK)
-def delete_product(product_id: int, db: Session=Depends(get_db)):
+@router.delete("/{product_id}",status_code=status.HTTP_200_OK)
+def delete_product(product_id: int,db: Session=Depends(get_db)):
     product=db.query(Product).filter(Product.id==product_id).first()
 
     if not product:
@@ -42,8 +42,8 @@ def delete_product(product_id: int, db: Session=Depends(get_db)):
 
     return {"mensagem": "Produto excluído"}
 
-@router.put("/{product_id}", status_code=status.HTTP_200_OK)
-def edit_product(product_id: int, product_edited: ProductCreate,db: Session=Depends(get_db)):
+@router.put("/{product_id}",status_code=status.HTTP_200_OK)
+def edit_product(product_id: int,product_edited: ProductCreate,db: Session=Depends(get_db)):
     product=db.query(Product).filter(Product.id==product_id).first()
 
     if not product:

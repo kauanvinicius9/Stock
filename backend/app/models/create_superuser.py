@@ -4,6 +4,7 @@ from passlib.context import CryptContext
 
 pwd_context=CryptContext(schemes=["bcrypt"])
 db=SessionLocal()
+
 admin=User(
     name="admin",
     email="admin@stock.com",
