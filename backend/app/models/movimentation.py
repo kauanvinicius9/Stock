@@ -4,6 +4,7 @@ from app.models.database import Base
 class Movimentation(Base):
     __tablename__ = "movimentations"
 
+    # Atributos das movimentações
     id=Column(Integer,primary_key=True)
     product_id=Column(Integer,ForeignKey("products.id"))
     user_id=Column(Integer,ForeignKey("users.id"))

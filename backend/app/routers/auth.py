@@ -11,12 +11,14 @@ router = APIRouter()
 
 pwd_context=CryptContext(schemes=["bcrypt"],deprecated="auto")
 
+# Sistema do login
 @router.post("/login")
 def login(data: LoginSchema):
     
     db=SessionLocal()
     user=db.query(User).filter(User.email==data.email).first()
 
+    # Validação de usuário
     if not user:
         raise HTTPException(status_code=401,detail="Usuário não encontrado")
     

@@ -4,9 +4,12 @@ from sqlalchemy.orm import declarative_base
 
 DATABASE_URL="sqlite:///./db.sqlite3" 
 
+# Motor do banco de dados
 engine=create_engine(
     DATABASE_URL,
-    connect_args={"check_same_thread": False}
+    connect_args={
+        "check_same_thread": False
+    }
 )
 
 SessionLocal=sessionmaker(

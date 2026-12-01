@@ -5,6 +5,7 @@ from passlib.context import CryptContext
 pwd_context=CryptContext(schemes=["bcrypt"])
 db=SessionLocal()
 
+# Usuário para acessar o sistema
 admin=User(
     name="admin",
     email="admin@stock.com",

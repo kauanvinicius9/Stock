@@ -4,6 +4,7 @@ from app.models.database import Base
 class User(Base):
     __tablename__ = "users"
 
+    # Atributos do usuário de acesso
     id=Column(Integer,primary_key=True)
     username=Column(String,unique=True)
     email=Column(String,unique=True)
