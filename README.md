@@ -55,10 +55,14 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-4. Run the migrations or create the database (if you do not use pre-existing SQLite):
+4. Run the migrations or create the database (if you do not use pre-existing SQLite), and create superuser:
 
-```bash
+```powershell
 python -m app.database.create_db
+```
+
+```powershell
+python -m app.models.create_superuser
 ```
 
 5. Start the FastAPI server:

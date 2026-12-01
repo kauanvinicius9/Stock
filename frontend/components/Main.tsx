@@ -39,7 +39,7 @@ export default function Main() {
           </button>
 
           <button onClick={() => router.push("/management")} className="w-full py-2.5 px-4 bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium rounded cursor-pointer">
-            <span>Gestão de Estoque</span>
+            <span>Gestão de estoque</span>
           </button>
 
           <button onClick={handleLogout} className="w-full py-2 px-4 bg-red-600 hover:bg-red-700 text-white text-xs font-medium rounded mt-4 text-center block cursor-pointer">Sair</button>

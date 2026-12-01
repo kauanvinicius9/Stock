@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from sqlalchemy,exc import IntegrityError
+from sqlalchemy.exc import IntegrityError
 
 from app.models.database import get_db
 from app.models.movimentation import Movimentation

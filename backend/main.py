@@ -14,7 +14,7 @@ from app.models.movimentation import Movimentation
 Base.metadata.create_all(bind=engine)
 
 app=FastAPI(
-    title="ESTOQUE API",
+    title="Estoque",
     description="API de gerenciamento de estoque e autenticação",
     version="1.0.0"
 )
