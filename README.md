@@ -35,36 +35,39 @@
 
 1. Navigate to the backend folder:
 
-   ```bash
-   cd Stock/backend
-   ```
+```bash
+cd Stock/backend
+```
 
 2. Create and activate a virtual environment (optional, but recommended):
 
-   ```bash
-   python -m venv venv
- 
-   venv\Scripts\activate
-   ```
+```powershell
+python -m venv venv
+```
+
+```powershell
+venv\Scripts\activate
+```
 
 3. Install dependencies:
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+```powershell
+pip install -r requirements.txt
+```
 
 4. Run the migrations or create the database (if you do not use pre-existing SQLite):
 
-   ```bash
-   python app/database/create_db.py
-   ```
+```bash
+python -m app.database.create_db
+```
 
 5. Start the FastAPI server:
 
-   ```bash
-   uvicorn main:app --reload
-   ```
-   The API will be accessible at `http://localhost:8000` and the Swagger documentation at `http://localhost:8000/docs`.
+```powershell
+uvicorn main:app --reload
+```
+
+The API will be accessible at `http://localhost:8000` and the Swagger documentation at `http://localhost:8000/docs`.
 
 ---
 
@@ -72,20 +75,52 @@
 
 1. Navigate to the frontend folder in another terminal:
 
-   ```bash
-   cd Stock/frontend
-   ```
+```powershell
+cd Stock/frontend
+```
 
 2. Install dependencies:
 
-   ```bash
-   npm install
-   ```
+```powershell
+npm install
+```
 
 3. Start the development server:
 
-   ```bash
-   npm run dev
-   ```
+```powershell
+npm run dev
+```
 
 4. Access the application in the browser at `http://localhost:3000`.
+
+### Database Engine
+
+File of  **database engine**: `app.models.database`
+
+```sql
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import declarative_base
+
+DATABASE_URL="sqlite:///./db.sqlite3" 
+
+engine = create_engine(
+    DATABASE_URL,
+    connect_args={"check_same_thread": False}
+)
+
+SessionLocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine
+)
+
+def get_db():
+    db=SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+Base=declarative_base()
+```
