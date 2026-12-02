@@ -26,11 +26,9 @@ export default function Main() {
     <div className="min-h-screen bg-white text-zinc-200 font-mono flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-md bg-white rounded p-6 shadow-xl">
         <header className="mb-6 border-b border-zinc-100 pb-3 flex items-center justify-between">
-
           <div>
             <h1 className="font-semibold tracking-wide text-black text-semibold text-2xl mt-1">Bem-vindo(a), {user || "Usuário"}</h1>
           </div>
-
         </header>
 
         <div className="space-y-3">
@@ -42,7 +40,9 @@ export default function Main() {
             <span>Gestão de estoque</span>
           </button>
 
-          <button onClick={handleLogout} className="w-full py-2 px-4 bg-red-600 hover:bg-red-700 text-white text-xs font-medium rounded mt-4 text-center block cursor-pointer">Sair</button>
+          <button onClick={handleLogout} className="w-full py-2 px-4 bg-red-600 hover:bg-red-700 text-white text-xs font-medium rounded mt-4 text-center block cursor-pointer">
+            Sair
+          </button>
         </div>
       </div>
     </div>

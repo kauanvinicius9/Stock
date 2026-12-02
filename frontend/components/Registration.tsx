@@ -27,9 +27,7 @@ export default function RegistrationProduct() {
 
   async function getProduct() {
     try {
-      const response = await fetch(
-        `http://127.0.0.1:8000/products?name=${name}`
-      );
+      const response = await fetch(`http://127.0.0.1:8000/products?name=${name}`);
 
       if (!response.ok) throw new Error("Erro ao buscar produtos");
 
@@ -44,9 +42,7 @@ export default function RegistrationProduct() {
     try {
       if (!get) return getProduct();
 
-      const response = await fetch(
-        `http://127.0.0.1:8000/products/${get}`
-      );
+      const response = await fetch(`http://127.0.0.1:8000/products/${get}`);
 
       if (!response.ok) throw new Error("Produto não encontrado");
 
@@ -59,9 +55,7 @@ export default function RegistrationProduct() {
 
   async function deleteWithID(id: number | string) {
     try {
-      const response = await fetch(
-        `http://127.0.0.1:8000/products/${id}`,
-        { method: "DELETE" }
+      const response = await fetch(`http://127.0.0.1:8000/products/${id}`, { method: "DELETE" }
       );
 
       if (!response.ok) throw new Error("Erro ao excluir produto");
@@ -79,9 +73,7 @@ export default function RegistrationProduct() {
         `http://127.0.0.1:8000/products/${id}`,
         {
           method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             name,
             description,
@@ -155,7 +147,6 @@ export default function RegistrationProduct() {
             <div>
               <header className="mb-4 pb-2 border-b border-zinc-100 flex items-center justify-between">
                 <h2 className="text-xs font-semibold text-zinc--300">{productId ? "Editar produto" : "Novo produto"}</h2>
-
                 <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${productId ? "bg-amber-500/10 text-amber-400 border-amber-500/20" : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"}`}>
                   {productId ? "PUT" : "POST"}
                 </span>
@@ -198,7 +189,9 @@ export default function RegistrationProduct() {
             </div>
  
             {msg && ( 
-              <div className="mb-4 p-2 bg-white rounded text-[11px] text-green-600">{msg}</div>
+              <div className="mb-4 p-2 bg-white rounded text-[11px] text-green-600">
+                {msg}
+              </div>
             )}
           </div>
         </div>
@@ -219,12 +212,11 @@ export default function RegistrationProduct() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => { setProductId(p.id); setName(p.name); setDescription(p.description); setQtdMin(String(p.stock_min))}}
-                      className="px-2 py-1 bg-amber-500 hover:bg-amber-600 text-white cursor-pointer rounded">
+                    <button onClick={() => { setProductId(p.id); setName(p.name); setDescription(p.description); setQtdMin(String(p.stock_min))}} className="px-2 py-1 bg-amber-500 hover:bg-amber-600 text-white cursor-pointer rounded">
                       Editar
                     </button>
-                    <button onClick={() => deleteWithID(p.id)} className="px-2 py-1 bg-red-600 hover:bg-red-700 text-white cursor-pointer rounded">Excluir
+                    <button onClick={() => deleteWithID(p.id)} className="px-2 py-1 bg-red-600 hover:bg-red-700 text-white cursor-pointer rounded">
+                      Excluir
                     </button>
                   </div>
                 </li>
