@@ -1,4 +1,4 @@
-## Stock Project Documentation (Stock Management System)
+## Technical Documentation - Stock
 
 ## Overview
 
