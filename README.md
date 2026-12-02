@@ -35,7 +35,7 @@
 
 1. Navigate to the backend folder:
 
-```bash
+```powershell
 cd Stock/backend
 ```
 
