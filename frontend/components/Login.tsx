@@ -14,6 +14,7 @@ export default function Login() {
     e.preventDefault();
     setError("");
 
+    // Conexão com o backend
     try {
       const response = await fetch("http://127.0.0.1:8000/auth/login", {
         method: "POST",
@@ -23,6 +24,7 @@ export default function Login() {
 
       const data = await response.json();
 
+      // Valida o email e a senha
       if (!response.ok) {
         throw new Error(data?.detail || data?.message || "Usuário ou senha inválidos");
       }

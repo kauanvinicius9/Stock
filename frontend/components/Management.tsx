@@ -19,6 +19,7 @@ export default function ManagementProduct() {
   const [msg, setMsg] = useState<string>("");
   const [movimentations, setMovimentations] = useState<Movimentation[]>([]);
 
+  // Integração com o backend, dados das movimentações
   async function getMovimentations() {
     try {
       const response = await fetch("http://localhost:8000/stock/movimentation");
@@ -32,6 +33,7 @@ export default function ManagementProduct() {
     }
   }
 
+  // Integração com o backend, dados das movimentações no método POST, para registrar uma nova movimentação
   useEffect(() => {
     getMovimentations();
   }, []);
